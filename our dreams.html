@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Our Dreams"/>
+<meta name="theme-color" content="#0a0812"/>
+<title>Our Dreams</title>
+<link rel="manifest" href="#"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0a0812;
+    --bg2: #110e1a;
+    --card: #16122a;
+    --card2: #1e1935;
+    --border: #2d2550;
+    --accent: #9b5de5;
+    --accent2: #7b2fff;
+    --accent3: #c77dff;
+    --text: #ede8ff;
+    --sub: #8878b8;
+    --muted: #3d3460;
+    --green: #56e39f;
+    --red: #ff6b6b;
+    --gold: #ffd166;
+    --pink: #f72585;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; height: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(160deg, #1a0a2e 0%, #16122a 40%, #0d1b3e 100%);
+    padding: 52px 18px 16px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(155,93,229,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -20px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(123,47,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+  .app-name { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 5px; color: var(--accent3); text-transform: uppercase; margin-bottom: 3px; }
+  .balance-label { font-size: 9px; color: var(--sub); letter-spacing: 2px; text-transform: uppercase; }
+  .balance-amount { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1; }
+  .balance-sub { font-size: 10px; color: var(--sub); margin-top: 2px; }
+
+  .progress-bar { background: rgba(255,255,255,0.06); border-radius: 6px; height: 5px; margin-top: 12px; position: relative; z-index: 1; }
+  .progress-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+
+  .header-btns { display: flex; gap: 6px; }
+  .icon-btn {
+    background: rgba(155,93,229,0.15);
+    border: 1px solid rgba(155,93,229,0.3);
+    border-radius: 10px;
+    padding: 7px 10px;
+    color: var(--accent3);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .icon-btn:active { background: rgba(155,93,229,0.3); transform: scale(0.95); }
+
+  /* Month pill scroller */
+  .month-scroller { display: flex; gap: 6px; padding: 10px 14px; overflow-x: auto; background: var(--bg2); border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .month-scroller::-webkit-scrollbar { display: none; }
+  .month-pill { padding: 5px 13px; border-radius: 20px; border: 1px solid transparent; font-size: 11px; white-space: nowrap; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; background: rgba(255,255,255,0.04); color: var(--sub); }
+  .month-pill.active { background: rgba(155,93,229,0.25); border-color: var(--accent); color: var(--accent3); font-weight: 500; }
+
+  /* Budget bars */
+  .section-label { font-size: 9px; color: var(--sub); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+  .card.danger { border-color: rgba(255,107,107,0.4); background: rgba(255,107,107,0.05); }
+  .card.success { border-color: rgba(86,227,159,0.3); background: rgba(86,227,159,0.04); }
+  .card.gold { border-color: rgba(255,209,102,0.3); background: rgba(255,209,102,0.04); }
+  .card.purple { border-color: rgba(155,93,229,0.4); background: rgba(155,93,229,0.08); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; padding: 10px 14px 0; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    background: rgba(255,255,255,0.04);
+    color: var(--sub);
+    transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .tab-btn.active { background: rgba(155,93,229,0.25); border-color: var(--accent); color: var(--accent3); font-weight: 500; }
+  .tab-btn span { font-size: 16px; line-height: 1; }
+
+  /* Content area */
+  .content { padding: 14px; padding-bottom: 100px; }
+
+  /* Inputs */
+  input, textarea, select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    background: var(--card2);
+    color: var(--text);
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  input::placeholder { color: var(--muted); }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-ghost {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--sub);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* FAB */
+  .fab {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 6px 30px rgba(155,93,229,0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 50;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .fab:active { transform: translateX(-50%) scale(0.97); }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex; align-items: flex-end; justify-content: center;
+    z-index: 200;
+    backdrop-filter: blur(4px);
+  }
+  .modal {
+    background: #13102a;
+    border-radius: 24px 24px 0 0;
+    padding: 20px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    box-shadow: 0 -10px 60px rgba(155,93,229,0.2);
+  }
+  .modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 16px; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+
+  /* Category chips */
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .cat-chip {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--sub);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .cat-chip.active { border-color: var(--accent); background: rgba(155,93,229,0.2); color: var(--accent3); }
+
+  /* Fixed bill card */
+  .fixed-bill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .fixed-bill-card.paid { border-color: rgba(155,93,229,0.5); background: rgba(155,93,229,0.12); }
+  .fixed-bill-card:active { transform: scale(0.98); }
+
+  /* Chart bars */
+  .chart-bar-wrap { display: flex; align-items: flex-end; gap: 6px; height: 80px; padding: 0 4px; }
+  .chart-bar { flex: 1; border-radius: 6px 6px 0 0; transition: height 0.5s ease; min-height: 4px; }
+  .chart-labels { display: flex; gap: 6px; padding: 4px 4px 0; }
+  .chart-label { flex: 1; text-align: center; font-size: 9px; color: var(--sub); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    z-index: 9999;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    animation: toastIn 0.3s ease;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid;
+  }
+  .toast.ok { background: #0a1f12; color: var(--green); border-color: rgba(86,227,159,0.4); }
+  .toast.err { background: #1f0a0a; color: var(--red); border-color: rgba(255,107,107,0.4); }
+  .toast.info { background: #12092a; color: var(--accent3); border-color: rgba(155,93,229,0.4); }
+  @keyframes toastIn { from { opacity:0; transform:translateX(-50%) translateY(-10px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+
+  /* Mood badges */
+  .mood-badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; border: 1px solid; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+
+  /* Expense image thumbnail */
+  .exp-thumb { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); cursor: pointer; }
+
+  /* Wishlist card */
+  .wish-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+
+  /* Net worth item */
+  .nw-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .nw-row:last-child { border-bottom: none; }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { animation: fadeIn 0.3s ease; }
+
+  /* API Key setup */
+  .api-setup { background: rgba(155,93,229,0.08); border: 1px solid rgba(155,93,229,0.3); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// ── DATA LAYER ────────────────────────────────────────────────────────────
+const SK = 'ourdreams_v1';
+
+const CATS = [
+  {id:'food',    label:'Outside Food', icon:'🍜', color:'#c084fc'},
+  {id:'grocery', label:'Grocery',      icon:'🛒', color:'#56e39f'},
+  {id:'temple',  label:'Temple',       icon:'🪔', color:'#ffd166'},
+  {id:'rent',    label:'Rent',         icon:'🏠', color:'#818cf8'},
+  {id:'emi',     label:'CC EMI',       icon:'💳', color:'#f72585'},
+  {id:'slice',   label:'Slice',        icon:'✂️', color:'#a78bfa'},
+  {id:'eb',      label:'EB Bill',      icon:'⚡', color:'#ffd166'},
+  {id:'plot',    label:'Plot EMI',     icon:'🏗️', color:'#38bdf8'},
+  {id:'other',   label:'Other',        icon:'📦', color:'#94a3b8'},
+];
+const FIXED = ['rent','emi','slice','eb','plot'];
+const BUDGET_CATS = ['food','grocery','temple'];
+const MOODS = [
+  {id:'great', label:'✨ Great month', color:'#56e39f'},
+  {id:'ok',    label:'👌 Okay month', color:'#ffd166'},
+  {id:'tight', label:'😬 Tight month', color:'#f97316'},
+  {id:'rough', label:'🥺 Rough month', color:'#ff6b6b'},
+];
+
+const TABS = [
+  {id:'home',     icon:'🏠', label:'Home'},
+  {id:'expenses', icon:'📋', label:'Expenses'},
+  {id:'savings',  icon:'🏦', label:'Savings'},
+  {id:'debts',    icon:'💸', label:'Debts'},
+  {id:'insights', icon:'📈', label:'Insights'},
+  {id:'dreams',   icon:'✨', label:'Dreams'},
+  {id:'analysis', icon:'🧠', label:'AI'},
+];
+
+function defData() {
+  return {
+    expenses: [],
+    fixedBills: {rent:11000, emi:11300, slice:32279, eb:5500, plot:38000},
+    fixedPaid: {},       // {YYYY-MM: {rent:true,...}}
+    budgets: {},         // {YYYY-MM: {food:X,...}}
+    salaryByMonth: {default:120000},
+    incomeHistory: [],   // [{date, salary, note}]
+    bonusPlanner: [       // pre-filled from your known windfalls
+      {year:2026, amount:100000, note:'December bonus', allocated:false},
+      {year:2027, amount:50000, note:'April windfall', allocated:false},
+      {year:2027, amount:50000, note:'August windfall', allocated:false},
+      {year:2027, amount:200000, note:'December bonus', allocated:false},
+    ],
+    hikePlanner: [],     // [{year, amount}]
+    savings: {goal:0, goldPot:0, emergency:0, monthlyLog:{}},
+    debts: [
+      {key:'cc_kavin',   icon:'💳', label:'CC – Kavin',        balance:47536,  original:47536,  emi:9000,     color:'var(--pink)'},
+      {key:'cc_sai',     icon:'💳', label:'CC – Sai',          balance:10300,  original:10300,  emi:2300,     color:'#a78bfa'},
+      {key:'personal',   icon:'🏦', label:'Personal Loan',     balance:167000, original:167000, emi:5912,     color:'var(--gold)'},
+      {key:'consumer1',  icon:'🧾', label:'Consumer Loan',     balance:100000, original:100000, emi:3990,     color:'var(--accent3)'},
+      {key:'consumer2',  icon:'🧾', label:'Consumer Loan 2',   balance:165000, original:165000, emi:10532,    color:'var(--green)'},
+      {key:'consumer3',  icon:'🧾', label:'Consumer Loan 3',   balance:115507, original:115507, emi:11845.49, color:'var(--red)'},
+    ],
+    plotLoan: {balance:3824320, original:3824320, emi:38000, years:15, monthlyRate:0.00720959, paymentsLogged:0, lastPayment:null},
+    goldLoan: {balance:550000, original:550000, targetMonths:48, startMonth:null},
+    recurring: [],
+    customCats: [],
+    monthMoods: {},      // {YYYY-MM: mood_id}
+    monthNotes: {},      // {YYYY-MM: string}
+    netWorth: {assets:[], liabilities:[]},
+    wishlist: [],        // [{id, name, amount, saved, icon, done}]
+    apiKey: '',
+  };
+}
+
+function loadData() {
+  try {
+    const r = localStorage.getItem(SK);
+    const d = r ? JSON.parse(r) : {};
+    const def = defData();
+    // deep merge
+    // If saved data still has the old cc/slice/gold shape, discard it and start fresh with real debts
+    const oldFormat = d.debts && !Array.isArray(d.debts);
+    return {
+      ...def, ...d,
+      fixedBills: {...def.fixedBills, ...(d.fixedBills||{})},
+      savings: {...def.savings, ...(d.savings||{})},
+      debts: (Array.isArray(d.debts) && d.debts.length) ? d.debts : def.debts,
+      plotLoan: {...def.plotLoan, ...(oldFormat ? {} : (d.plotLoan||{}))},
+      goldLoan: {...def.goldLoan, ...(oldFormat ? {} : (d.goldLoan||{}))},
+    };
+  } catch { return defData(); }
+}
+
+function saveData(d) { try { localStorage.setItem(SK, JSON.stringify(d)); } catch(e) { console.error(e); } }
+
+// ── UTILS ─────────────────────────────────────────────────────────────────
+const fmt = n => '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
+const today = () => new Date().toISOString().slice(0,10);
+const mKey = d => d.slice(0,7);
+const curM = () => new Date().toISOString().slice(0,7);
+const mLabel = mk => {
+  if (!mk) return '';
+  const [y,m] = mk.split('-');
+  return new Date(+y,+m-1).toLocaleString('en-IN',{month:'long',year:'numeric'});
+};
+const uid = () => Date.now() + Math.random().toString(36).slice(2,6);
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+let S = {
+  data: loadData(),
+  tab: 'home',
+  selMonth: curM(),
+  modal: null,
+  toast: null,
+  toastTimer: null,
+  editBillId: null,
+  editBillVal: '',
+  expForm: {amount:'', category:'food', note:'', date:today(), tags:'', imgData:''},
+  setupForm: {},
+  analyzing: false,
+  analysisResult: '',
+  pdfFiles: [null, null],
+  pdfData: [null, null],
+  wishForm: {name:'', amount:'', saved:'0', icon:'🌟'},
+  nwForm: {type:'asset', name:'', amount:''},
+  bonusForm: {year: new Date().getFullYear(), amount:'', note:''},
+};
+
+function update(patch) { S = {...S, ...patch}; render(); }
+function updateData(fn) { const nd = fn({...S.data}); saveData(nd); update({data: nd}); }
+function showToast(msg, type='ok') {
+  clearTimeout(S.toastTimer);
+  const t = setTimeout(()=>update({toast:null}), 2800);
+  update({toast:{msg,type}, toastTimer:t});
+}
+
+// ── DERIVED ───────────────────────────────────────────────────────────────
+function derived() {
+  const {data, selMonth} = S;
+  const allCats = [...CATS, ...(data.customCats||[]).map(c=>({...c}))];
+  const monthExp = data.expenses.filter(e => mKey(e.date) === selMonth);
+  const catSpent = id => monthExp.filter(e=>e.category===id).reduce((s,e)=>s+e.amount,0);
+  const varTotal = monthExp.reduce((s,e)=>s+e.amount,0);
+  const salary = data.salaryByMonth[selMonth] || data.salaryByMonth.default || 120000;
+  const budgets = data.budgets[selMonth] || {};
+  const paidFixed = data.fixedPaid[selMonth] || {};
+  const fixedTotal = FIXED.reduce((s,id) => paidFixed[id] ? s+(data.fixedBills[id]||0) : s, 0);
+  const totalSpent = varTotal + fixedTotal;
+  const remaining = salary - totalSpent;
+
+  // carry-forward unused budget
+  const prevMonth = (() => { const [y,m]=selMonth.split('-'); const d=new Date(+y,+m-2,1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; })();
+  const prevBudgets = data.budgets[prevMonth] || {};
+  const prevExp = data.expenses.filter(e=>mKey(e.date)===prevMonth);
+  const carryForward = id => {
+    const pb = prevBudgets[id]||0, ps = prevExp.filter(e=>e.category===id).reduce((s,e)=>s+e.amount,0);
+    return Math.max(0, pb - ps);
+  };
+  const effectiveBudget = id => (budgets[id]||0) + carryForward(id);
+
+  // net worth
+  const nwAssets = (data.netWorth?.assets||[]).reduce((s,a)=>s+a.amount,0);
+  const nwLiab = (data.netWorth?.liabilities||[]).reduce((s,a)=>s+a.amount,0);
+  const netWorthTotal = nwAssets - nwLiab;
+
+  // savings streak
+  const streak = (() => {
+    let s=0;
+    const ms = Object.keys(data.savings.monthlyLog||{}).sort().reverse();
+    for (const mk of ms) {
+      if ((data.savings.monthlyLog[mk]?.saved||0) >= ((data.savings.goal/12)||1)) s++;
+      else break;
+    }
+    return s;
+  })();
+
+  return {allCats, monthExp, catSpent, varTotal, salary, budgets, paidFixed, fixedTotal, totalSpent, remaining, carryForward, effectiveBudget, netWorthTotal, nwAssets, nwLiab, streak};
+}
+
+// ── ACTIONS ───────────────────────────────────────────────────────────────
+function toggleFixed(id) {
+  updateData(d => ({
+    ...d,
+    fixedPaid: {
+      ...d.fixedPaid,
+      [S.selMonth]: {...(d.fixedPaid[S.selMonth]||{}), [id]: !(d.fixedPaid[S.selMonth]?.[id])}
+    }
+  }));
+  const cat = CATS.find(c=>c.id===id);
+  const nowPaid = !(S.data.fixedPaid[S.selMonth]?.[id]);
+  showToast(nowPaid ? `${cat.label} marked paid ✓` : `${cat.label} unmarked`);
+}
+
+function addExpense() {
+  const f = S.expForm;
+  if (!f.amount || +f.amount <= 0) { showToast('Enter a valid amount','err'); return; }
+  updateData(d => ({...d, expenses: [{id:uid(), amount:+f.amount, category:f.category, note:f.note, tags:f.tags, date:f.date, imgData:f.imgData||''}, ...d.expenses]}));
+  update({expForm:{amount:'',category:'food',note:'',date:today(),tags:'',imgData:''}, modal:null});
+  showToast('Expense added ✓');
+}
+
+function delExpense(id) {
+  updateData(d => ({...d, expenses: d.expenses.filter(e=>e.id!==id)}));
+  showToast('Deleted','err');
+}
+
+function saveSetup() {
+  const f = S.setupForm;
+  updateData(d => ({
+    ...d,
+    salaryByMonth: {...d.salaryByMonth, [S.selMonth]: +f.salary||d.salaryByMonth[S.selMonth]||120000},
+    budgets: {...d.budgets, [S.selMonth]: {food:+f.food||0, grocery:+f.grocery||0, temple:+f.temple||0}},
+    fixedBills: {rent:+f.rent||d.fixedBills.rent, emi:+f.emi||d.fixedBills.emi, slice:+f.slice||d.fixedBills.slice, eb:+f.eb||d.fixedBills.eb, plot:+f.plot||d.fixedBills.plot},
+  }));
+  update({modal:null}); showToast('Setup saved ✓');
+}
+
+function shareSummary() {
+  const {catSpent, totalSpent, salary, remaining, budgets} = derived();
+  const lines = [
+    `✨ Our Dreams — ${mLabel(S.selMonth)}`,
+    `💰 Salary: ${fmt(salary)}`,
+    `💸 Spent: ${fmt(totalSpent)} | Left: ${fmt(remaining)}`,
+    '',
+    ...BUDGET_CATS.map(id => { const c=CATS.find(x=>x.id===id); return `${c.icon} ${c.label}: ${fmt(catSpent(id))} / ${fmt(budgets[id]||0)}`; }),
+    '',
+    `Total Debt Left: ${fmt(S.data.debts.reduce((s,x)=>s+(x.balance||0),0))} (excl. Plot & Gold)`,
+    `Savings Streak: ${derived().streak} months 🔥`,
+  ].join('\n');
+  if (navigator.share) navigator.share({title:'Our Dreams', text:lines});
+  else { navigator.clipboard?.writeText(lines); showToast('Copied to clipboard 📋','info'); }
+}
+
+// PDF Analysis
+async function runAnalysis() {
+  if (!S.data.apiKey) { showToast('Add your API key first','err'); return; }
+  const validPdfs = S.pdfData.filter(Boolean);
+  if (!validPdfs.length) { showToast('Upload at least one PDF','err'); return; }
+  update({analyzing:true, analysisResult:''});
+  try {
+    const msgContent = [
+      ...validPdfs.map((b64,i) => ({type:'document', source:{type:'base64',media_type:'application/pdf',data:b64}, title:`Statement ${i+1}`})),
+      {type:'text', text:`You are a personal finance advisor for an Indian family. Analyze these bank statements and provide:
+1. 🔥 TOP 5 highest expense categories with approximate amounts
+2. ✂️ 3 specific categories to REDUCE and by how much (₹ amounts)
+3. 📱 Any subscriptions/recurring charges that seem unnecessary
+4. 💚 One positive financial habit you notice
+5. 🎯 A simple 2-line action plan for next month
+Be specific, use Indian context (₹, mention Swiggy/Zomato/Amazon etc if spotted). Under 300 words.`}
+    ];
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':S.data.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514', max_tokens:1000, messages:[{role:'user',content:msgContent}]})
+    });
+    const data = await res.json();
+    const text = data.content?.find(b=>b.type==='text')?.text || 'Could not analyse. Please try again.';
+    update({analyzing:false, analysisResult:text});
+  } catch(e) {
+    update({analyzing:false, analysisResult:'Error: ' + e.message});
+  }
+}
+
+// ── RENDER HELPERS ────────────────────────────────────────────────────────
+function el(tag, attrs={}, ...children) {
+  const e = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v]) => {
+    if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  });
+  children.flat(Infinity).forEach(c => {
+    if (c == null || c === false) return;
+    e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  });
+  return e;
+}
+
+function inp(placeholder, value, onInput, type='text', extra={}) {
+  const i = el('input', {type, placeholder, value:value||'', ...extra});
+  i.addEventListener('input', e => onInput(e.target.value));
+  return i;
+}
+
+function card(children=[], extraClass='', style={}) {
+  return el('div', {class:`card ${extraClass}`, style}, ...children);
+}
+
+function sectionLabel(text) {
+  return el('div', {class:'section-label', style:{marginBottom:'8px'}}, text);
+}
+
+// ── RENDER SECTIONS ───────────────────────────────────────────────────────
+function renderHeader(d) {
+  const pct = Math.min(100, Math.round((d.totalSpent / d.salary) * 100));
+  const fillColor = pct > 90 ? '#ff6b6b' : pct > 70 ? '#f97316' : '#9b5de5';
+
+  return el('div', {class:'header'},
+    el('div', {class:'header-top'},
+      el('div', {},
+        el('div', {class:'app-name'}, '✨ Our Dreams'),
+        el('div', {style:{fontFamily:"'Cormorant Garamond',serif", fontSize:'22px', fontWeight:'600', color:'#fff', marginBottom:'2px'}}, mLabel(S.selMonth)),
+        el('div', {style:{fontSize:'11px', color:'var(--sub)'}}, `${fmt(d.totalSpent)} spent of ${fmt(d.salary)}`),
+      ),
+      el('div', {style:{textAlign:'right'}},
+        el('div', {class:'balance-label'}, 'Balance'),
+        el('div', {class:'balance-amount', style:{color: d.remaining>=0?'var(--green)':'var(--red)'}}, fmt(d.remaining)),
+        el('div', {class:'header-btns', style:{marginTop:'8px', justifyContent:'flex-end'}},
+          el('button', {class:'icon-btn', onClick:shareSummary}, '📤'),
+          el('button', {class:'icon-btn', onClick:() => {
+            const f = S.setupForm;
+            const sf = {
+              salary: S.data.salaryByMonth[S.selMonth]||S.data.salaryByMonth.default||'',
+              food: S.data.budgets[S.selMonth]?.food||'',
+              grocery: S.data.budgets[S.selMonth]?.grocery||'',
+              temple: S.data.budgets[S.selMonth]?.temple||'',
+              rent: S.data.fixedBills.rent||'',
+              emi: S.data.fixedBills.emi||'',
+              slice: S.data.fixedBills.slice||'',
+              eb: S.data.fixedBills.eb||'',
+              plot: S.data.fixedBills.plot||'',
+            };
+            update({setupForm:sf, modal:'setup'});
+          }}, '⚙️'),
+        ),
+      ),
+    ),
+    el('div', {class:'progress-bar'},
+      el('div', {class:'progress-fill', style:{width:`${pct}%`, background:fillColor}}),
+    ),
+    el('div', {style:{display:'flex', justifyContent:'space-between', fontSize:'9px', color:'var(--sub)', marginTop:'4px', position:'relative', zIndex:'1'}},
+      el('span', {}, `${pct}% used`),
+      el('span', {}, `${fmt(d.remaining)} left`),
+    ),
+    // Mood tag
+    (() => {
+      const mood = S.data.monthMoods?.[S.selMonth];
+      const m = MOODS.find(x=>x.id===mood);
+      const moodBtn = el('button', {style:{background:'transparent',border:`1px solid ${m?m.color:'var(--border)'}`,borderRadius:'12px',padding:'3px 10px',color:m?m.color:'var(--muted)',fontSize:'11px',cursor:'pointer',marginTop:'8px',position:'relative',zIndex:'1',fontFamily:"'DM Sans',sans-serif"}}, m?m.label:'+ tag this month');
+      moodBtn.addEventListener('click', ()=>update({modal:'mood'}));
+      return moodBtn;
+    })(),
+  );
+}
+
+function renderMonthScroller() {
+  const now = new Date();
+  // Show 24 months back + 24 months forward from current month, no hard limit
+  const months = [];
+  for (let i=-24; i<=48; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth()+i, 1);
+    months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);
+  }
+  const wrap = el('div', {class:'month-scroller'});
+  months.forEach(mk => {
+    const pill = el('div', {class:`month-pill ${mk===S.selMonth?'active':''}`},
+      new Date(...mk.split('-').map((v,i)=>i===1?+v-1:+v)).toLocaleString('en-IN',{month:'short',year:'2-digit'})
+    );
+    pill.addEventListener('click', ()=>update({selMonth:mk}));
+    wrap.appendChild(pill);
+  });
+  setTimeout(()=>{ const a=wrap.querySelector('.month-pill.active'); if(a) a.scrollIntoView({inline:'center',behavior:'smooth'}); },50);
+  return wrap;
+}
+
+function renderBudgetBars(d) {
+  const wrap = el('div', {style:{padding:'14px 14px 0'}});
+  wrap.appendChild(sectionLabel('Spending Allowance'));
+  BUDGET_CATS.forEach(id => {
+    const cat = CATS.find(c=>c.id===id);
+    const bud = d.effectiveBudget(id), sp = d.catSpent(id);
+    const carry = d.carryForward(id);
+    const pct = bud>0?Math.min(100,(sp/bud)*100):0;
+    const left = bud-sp, over=left<0;
+    const c = card([
+      el('div', {style:{display:'flex',justifyContent:'space-between',marginBottom:'5px'}},
+        el('span', {style:{fontSize:'13px'}}, `${cat.icon} ${cat.label}${carry>0?` (+${fmt(carry)} carry)`:''}` ),
+        el('span', {style:{fontSize:'12px',fontWeight:'500',color:over?'var(--red)':'var(--green)'}},
+          bud>0?(over?`Over ${fmt(Math.abs(left))}`:`${fmt(left)} left`):'No limit set'
+        ),
+      ),
+      el('div', {style:{background:'var(--card2)',borderRadius:'6px',height:'6px'}},
+        el('div', {style:{width:`${pct}%`,height:'100%',borderRadius:'6px',background:pct>=100?'var(--red)':pct>=80?'#f97316':cat.color,transition:'width 0.4s'}}),
+      ),
+      el('div', {style:{display:'flex',justifyContent:'space-between',marginTop:'4px',fontSize:'10px',color:'var(--muted)'}},
+        el('span',{},'Spent '+fmt(sp)),
+        el('span',{},'Budget '+(bud>0?fmt(bud):'—')),
+      ),
+    ], over?'danger':'');
+    wrap.appendChild(c);
+  });
+  return wrap;
+}
+
+function renderTabs() {
+  const wrap = el('div', {class:'tabs'});
+  TABS.forEach(t => {
+    const btn = el('button', {class:`tab-btn ${S.tab===t.id?'active':''}`, onClick:()=>update({tab:t.id})},
+      el('span',{},t.icon), t.label
+    );
+    wrap.appendChild(btn);
+  });
+  return wrap;
+}
+
+// ── HOME TAB ──────────────────────────────────────────────────────────────
+function renderHome(d) {
+  const wrap = el('div', {class:'content fade-in'});
+
+  // Fixed bills
+  wrap.appendChild(sectionLabel('Fixed Bills — tap to mark paid, ✏️ to edit'));
+  const grid = el('div', {style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px',marginBottom:'12px'}});
+  FIXED.forEach(id => {
+    const cat=CATS.find(c=>c.id===id), val=S.data.fixedBills[id]||0, paid=!!(d.paidFixed[id]);
+    const isEditing = S.editBillId===id;
+
+    let inner;
+    if (isEditing) {
+      const vinp = el('input',{type:'number',value:S.editBillVal,placeholder:fmt(val),style:{width:'100%',padding:'6px 10px',borderRadius:'8px',border:'1px solid var(--accent)',background:'var(--card2)',color:'var(--text)',outline:'none',fontSize:'13px',fontFamily:"'DM Sans',sans-serif",marginBottom:'6px'}});
+      vinp.addEventListener('input',e=>{ S.editBillVal=e.target.value; });
+      vinp.addEventListener('click',e=>e.stopPropagation());
+      const savBtn = el('button',{style:{flex:'1',padding:'5px',borderRadius:'8px',border:'none',background:'var(--accent)',color:'#fff',fontSize:'11px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}}, '✓');
+      savBtn.addEventListener('click',e=>{ e.stopPropagation(); const nv=+S.editBillVal; if(nv>0){updateData(d2=>({...d2,fixedBills:{...d2.fixedBills,[id]:nv}})); showToast(`${cat.label} updated`);} update({editBillId:null,editBillVal:''}); });
+      const canBtn = el('button',{style:{flex:'1',padding:'5px',borderRadius:'8px',border:'1px solid var(--border)',background:'transparent',color:'var(--sub)',fontSize:'11px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}}, '✕');
+      canBtn.addEventListener('click',e=>{ e.stopPropagation(); update({editBillId:null}); });
+      inner = el('div',{onClick:e=>e.stopPropagation()},
+        el('div',{style:{fontSize:'11px',color:'var(--sub)',marginBottom:'6px'}}, `${cat.icon} ${cat.label}`),
+        vinp,
+        el('div',{style:{display:'flex',gap:'5px'}}, savBtn, canBtn),
+      );
+    } else {
+      const editBtn = el('button',{style:{background:'none',border:'none',cursor:'pointer',fontSize:'12px',color:'var(--muted)',padding:'2px',lineHeight:'1'}}, '✏️');
+      editBtn.addEventListener('click',e=>{ e.stopPropagation(); update({editBillId:id, editBillVal:String(val)}); });
+      inner = el('div',{style:{display:'flex',alignItems:'center',gap:'8px'}},
+        el('span',{style:{fontSize:'20px'}}, cat.icon),
+        el('div',{style:{flex:'1'}},
+          el('div',{style:{fontSize:'11px',color:'var(--sub)'}}, cat.label),
+          el('div',{style:{fontSize:'13px',fontWeight:'500',color:paid?'var(--accent3)':cat.color,textDecoration:paid?'line-through':'none'}}, fmt(val)),
+        ),
+        el('div',{style:{display:'flex',flexDirection:'column',alignItems:'center',gap:'3px'}},
+          el('span',{style:{fontSize:'18px',lineHeight:'1'}}, paid?'✅':'⬜'),
+          editBtn,
+        ),
+      );
+    }
+
+    const fc = el('div',{class:`fixed-bill-card ${paid?'paid':''}`, onClick:()=>!isEditing&&toggleFixed(id)}, inner);
+    grid.appendChild(fc);
+  });
+  wrap.appendChild(grid);
+
+  // Fixed total deducted summary
+  wrap.appendChild(card([
+    el('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},
+      el('span',{style:{fontSize:'12px',color:'var(--sub)'}}, 'Fixed bills deducted'),
+      el('span',{style:{fontSize:'15px',fontWeight:'600',color:'var(--red)'}}, `−${fmt(d.fixedTotal)}`),
+    ),
+    el('div',{style:{fontSize:'10px',color:'var(--muted)',marginTop:'3px'}}, `${FIXED.filter(id=>d.paidFixed[id]).length} of ${FIXED.length} paid`),
+  ],'purple'));
+
+  // Variable spending
+  wrap.appendChild(el('div',{style:{height:'12px'}}));
+  wrap.appendChild(sectionLabel('Variable Spending'));
+  let hasVar=false;
+  d.allCats.forEach(cat=>{
+    const sp=d.catSpent(cat.id); if(!sp) return; hasVar=true;
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',alignItems:'center',gap:'10px'}},
+        el('span',{style:{fontSize:'20px'}},cat.icon),
+        el('div',{style:{flex:'1'}},
+          el('div',{style:{fontSize:'13px'}},cat.label),
+          el('div',{style:{fontSize:'10px',color:'var(--muted)'}},d.monthExp.filter(e=>e.category===cat.id).length+' entries'),
+        ),
+        el('div',{style:{fontWeight:'600',color:cat.color,fontSize:'14px'}},fmt(sp)),
+      )
+    ]));
+  });
+  if(!hasVar) wrap.appendChild(el('div',{style:{textAlign:'center',color:'var(--muted)',padding:'20px',fontSize:'13px'}}, 'No variable expenses yet 🌸'));
+
+  // Month notes
+  const note = S.data.monthNotes?.[S.selMonth]||'';
+  const noteArea = el('textarea',{placeholder:'📝 Add a note for this month...',style:{width:'100%',padding:'11px 14px',borderRadius:'12px',border:'1px solid var(--border)',fontSize:'12px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",resize:'none',marginTop:'12px',minHeight:'70px'}});
+  noteArea.value = note;
+  noteArea.addEventListener('input',e=>{
+    S.data.monthNotes = {...S.data.monthNotes, [S.selMonth]: e.target.value};
+    saveData(S.data);
+  });
+  wrap.appendChild(noteArea);
+
+  return wrap;
+}
+
+// ── EXPENSES TAB ──────────────────────────────────────────────────────────
+function renderExpenses(d) {
+  const wrap = el('div', {class:'content fade-in'});
+  if (!d.monthExp.length) {
+    wrap.appendChild(el('div',{style:{textAlign:'center',color:'var(--muted)',padding:'40px',fontSize:'14px'}},'No expenses this month 🌸'));
+    return wrap;
+  }
+  d.monthExp.forEach(exp => {
+    const cat=d.allCats.find(c=>c.id===exp.category)||CATS[CATS.length-1];
+    const thumb = exp.imgData ? el('img',{src:exp.imgData,class:'exp-thumb', onClick:()=>{ const w=window.open(); w.document.write(`<img src="${exp.imgData}" style="max-width:100%">`); }}) : null;
+    const row = card([
+      el('div',{style:{display:'flex',alignItems:'center',gap:'10px'}},
+        el('span',{style:{fontSize:'22px'}},cat.icon),
+        el('div',{style:{flex:'1'}},
+          el('div',{style:{fontSize:'13px',fontWeight:'500'}},exp.note||cat.label),
+          exp.tags?el('div',{style:{fontSize:'10px',color:'var(--accent3)',marginTop:'2px'}},exp.tags.split(',').map(t=>`#${t.trim()}`).join(' ')):null,
+          el('div',{style:{fontSize:'10px',color:'var(--muted)',marginTop:'2px'}},exp.date),
+        ),
+        thumb,
+        el('div',{style:{fontWeight:'600',color:cat.color,fontSize:'14px'}},fmt(exp.amount)),
+        el('button',{style:{background:'none',border:'none',cursor:'pointer',color:'var(--red)',fontSize:'18px',padding:'0 2px',lineHeight:'1'},onClick:()=>delExpense(exp.id)},'×'),
+      ),
+    ]);
+    wrap.appendChild(row);
+  });
+  return wrap;
+}
+
+// ── SAVINGS TAB ───────────────────────────────────────────────────────────
+function renderSavings(d) {
+  const wrap = el('div', {class:'content fade-in'});
+
+  // Streak
+  wrap.appendChild(card([
+    el('div',{style:{display:'flex',alignItems:'center',gap:'12px'}},
+      el('div',{style:{fontSize:'36px'}},'🔥'),
+      el('div',{},
+        el('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'28px',fontWeight:'600',color:'var(--green)',lineHeight:'1'}},d.streak+' months'),
+        el('div',{style:{fontSize:'11px',color:'var(--muted)'}},d.streak>0?'Savings streak — keep going!':'Start your savings streak this month'),
+      ),
+    ),
+  ],'success'));
+
+  // Pots
+  wrap.appendChild(sectionLabel('Savings Pots'));
+  [{key:'goldPot',icon:'🪙',label:'Gold Loan Fund',target:40000,color:'var(--gold)'},{key:'emergency',icon:'🛡️',label:'Emergency Fund',target:50000,color:'#818cf8'}].forEach(pot=>{
+    const val=S.data.savings[pot.key]||0, pct=Math.min(100,(val/pot.target)*100);
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:'6px'}},
+        el('span',{style:{fontSize:'13px'}},`${pot.icon} ${pot.label}`),
+        el('span',{style:{fontSize:'13px',fontWeight:'600',color:pot.color}},fmt(val)),
+      ),
+      el('div',{style:{background:'var(--card2)',borderRadius:'6px',height:'8px',marginBottom:'4px'}},
+        el('div',{style:{width:`${pct}%`,height:'100%',borderRadius:'6px',background:pot.color,transition:'width 0.4s'}}),
+      ),
+      el('div',{style:{display:'flex',justifyContent:'space-between',fontSize:'10px',color:'var(--muted)',marginBottom:'10px'}},
+        el('span',{},`${Math.round(pct)}% of ${fmt(pot.target)}`),
+        el('span',{},`${fmt(pot.target-val)} to go`),
+      ),
+      el('div',{style:{display:'flex',gap:'6px'}},
+        ...[500,1000,2000,5000].map(amt=>{
+          const b=el('button',{style:{flex:'1',padding:'6px',borderRadius:'8px',border:`1px solid ${pot.color}`,background:'transparent',color:pot.color,fontSize:'11px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}},`+${amt>=1000?amt/1000+'k':amt}`);
+          b.addEventListener('click',()=>{updateData(d2=>({...d2,savings:{...d2.savings,[pot.key]:(d2.savings[pot.key]||0)+amt}})); showToast(`+${fmt(amt)} added to ${pot.label}`);});
+          return b;
+        }),
+      ),
+    ]));
+  });
+
+  // Monthly log
+  wrap.appendChild(sectionLabel(`Monthly Log — ${mLabel(S.selMonth)}`));
+  const logVal = S.data.savings.monthlyLog?.[S.selMonth]?.saved||0;
+  wrap.appendChild(card([
+    el('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:'8px'}},
+      el('span',{style:{fontSize:'12px'}},'Saved this month'),
+      el('span',{style:{fontSize:'14px',fontWeight:'600',color:'var(--green)'}},fmt(logVal)),
+    ),
+    el('div',{style:{display:'flex',gap:'6px'}},
+      ...[1000,2000,5000,10000].map(amt=>{
+        const b=el('button',{style:{flex:'1',padding:'6px',borderRadius:'8px',border:'1px solid rgba(86,227,159,0.4)',background:'transparent',color:'var(--green)',fontSize:'11px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}},`+${amt>=1000?amt/1000+'k':amt}`);
+        b.addEventListener('click',()=>{updateData(d2=>({...d2,savings:{...d2.savings,monthlyLog:{...d2.savings.monthlyLog,[S.selMonth]:{saved:((d2.savings.monthlyLog?.[S.selMonth]?.saved)||0)+amt}}}})); showToast(`Logged +${fmt(amt)}`);});
+        return b;
+      }),
+    ),
+  ]));
+
+  // Annual goal
+  wrap.appendChild(sectionLabel('Annual Goal'));
+  const goalInp = el('input',{type:'number',placeholder:'Set yearly savings goal',value:S.data.savings.goal||'',style:{width:'100%',padding:'11px 14px',borderRadius:'12px',border:'1px solid var(--border)',fontSize:'14px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'8px'}});
+  const goalBtn = el('button',{class:'btn-primary',style:{marginBottom:'0'}}, 'Save Goal');
+  goalBtn.addEventListener('click',()=>{const v=+goalInp.value; if(v>0){updateData(d2=>({...d2,savings:{...d2.savings,goal:v}})); showToast('Goal saved ✓');}});
+  wrap.appendChild(card([goalInp, goalBtn]));
+
+  // Bonus & Hike planner
+  wrap.appendChild(sectionLabel('Bonus & Hike Planner'));
+  const bInp = el('input',{type:'number',placeholder:'Expected bonus ₹',style:{width:'100%',padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',fontSize:'13px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'7px'}});
+  const bYear = el('input',{type:'number',placeholder:`Year (e.g. ${new Date().getFullYear()})`,value:new Date().getFullYear(),style:{width:'100%',padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',fontSize:'13px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'7px'}});
+  const bNote = el('input',{type:'text',placeholder:'Note (e.g. save 40k for gold loan)',style:{width:'100%',padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',fontSize:'13px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'7px'}});
+  const bSave = el('button',{class:'btn-primary',style:{marginBottom:'0'}},'Add Bonus Plan');
+  bSave.addEventListener('click',()=>{
+    const v=+bInp.value,y=+bYear.value;
+    if(!v||!y){showToast('Enter bonus amount & year','err');return;}
+    updateData(d2=>({...d2,bonusPlanner:[...d2.bonusPlanner,{id:uid(),year:y,amount:v,note:bNote.value}]}));
+    bInp.value=''; bNote.value=''; showToast('Bonus plan added ✓');
+  });
+  wrap.appendChild(card([bYear, bInp, bNote, bSave],'gold'));
+  (S.data.bonusPlanner||[]).forEach(b=>{
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},
+        el('div',{},
+          el('div',{style:{fontSize:'13px',fontWeight:'500'}},'🎁 '+b.year+' Bonus'),
+          b.note?el('div',{style:{fontSize:'11px',color:'var(--muted)',marginTop:'2px'}},b.note):null,
+        ),
+        el('div',{style:{display:'flex',alignItems:'center',gap:'8px'}},
+          el('div',{style:{fontWeight:'600',color:'var(--gold)'}},fmt(b.amount)),
+          el('button',{style:{background:'none',border:'none',cursor:'pointer',color:'var(--red)',fontSize:'16px'},onClick:()=>{updateData(d2=>({...d2,bonusPlanner:d2.bonusPlanner.filter(x=>x.id!==b.id)})); showToast('Removed','err');}},'×'),
+        ),
+      ),
+    ],'gold'));
+  });
+
+  // Income history
+  wrap.appendChild(sectionLabel('Income History'));
+  const ihInp = el('input',{type:'number',placeholder:'Salary amount ₹',style:{width:'100%',padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',fontSize:'13px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'7px'}});
+  const ihDate = el('input',{type:'month',value:S.selMonth,style:{width:'100%',padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',fontSize:'13px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'7px'}});
+  const ihNote = el('input',{type:'text',placeholder:'Note (e.g. annual hike)',style:{width:'100%',padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',fontSize:'13px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'7px'}});
+  const ihSave = el('button',{class:'btn-primary',style:{marginBottom:'0'}},'Log Income');
+  ihSave.addEventListener('click',()=>{
+    const v=+ihInp.value;
+    if(!v){showToast('Enter salary amount','err');return;}
+    updateData(d2=>({...d2,incomeHistory:[...d2.incomeHistory,{id:uid(),date:ihDate.value,salary:v,note:ihNote.value}]}));
+    // also update salaryByMonth
+    updateData(d2=>({...d2,salaryByMonth:{...d2.salaryByMonth,[ihDate.value]:v}}));
+    ihInp.value=''; ihNote.value=''; showToast('Income logged ✓');
+  });
+  wrap.appendChild(card([ihDate, ihInp, ihNote, ihSave],'purple'));
+  (S.data.incomeHistory||[]).slice().reverse().slice(0,6).forEach(h=>{
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},
+        el('div',{},
+          el('div',{style:{fontSize:'13px',fontWeight:'500'}},`💰 ${mLabel(h.date)}`),
+          h.note?el('div',{style:{fontSize:'11px',color:'var(--muted)',marginTop:'2px'}},h.note):null,
+        ),
+        el('div',{style:{fontWeight:'600',color:'var(--green)'}},fmt(h.salary)),
+      ),
+    ]));
+  });
+
+  return wrap;
+}
+
+// ── DEBTS TAB ─────────────────────────────────────────────────────────────
+function payDebt(key, amt) {
+  updateData(d2=>({...d2,debts:d2.debts.map(x=>x.key===key?{...x,balance:Math.max(0,(x.balance||0)-amt)}:x)}));
+  showToast(`Paid ${fmt(amt)} ✓`);
+}
+
+function logPlotEmi() {
+  updateData(d2=>{
+    const pl = d2.plotLoan;
+    const rate = pl.monthlyRate||0.0072096;
+    const interest = pl.balance * rate;
+    const principal = Math.max(0, (pl.emi||0) - interest);
+    const newBalance = Math.max(0, pl.balance - principal);
+    return {...d2, plotLoan:{...pl, balance:newBalance, paymentsLogged:(pl.paymentsLogged||0)+1, lastPayment:{interest:Math.round(interest),principal:Math.round(principal),date:today()}}};
+  });
+  const pl = S.data.plotLoan.lastPayment;
+  showToast(`EMI logged: ${fmt(pl.principal)} to principal, ${fmt(pl.interest)} interest ✓`);
+}
+
+function quickPayRow(dbt, onPay) {
+  const base = dbt.emi || 1000;
+  const amts = [Math.round(base*0.25/100)*100, Math.round(base/100)*100, Math.round(base*2/100)*100, Math.round(base*5/100)*100]
+    .filter((v,i,a)=>v>0 && a.indexOf(v)===i);
+  return el('div',{style:{display:'flex',gap:'6px'}},
+    ...amts.map(amt=>{
+      const b=el('button',{style:{flex:'1',padding:'5px',borderRadius:'8px',border:`1px solid ${dbt.color||'var(--accent)'}`,background:'transparent',color:dbt.color||'var(--accent3)',fontSize:'11px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}},`-${amt>=1000?amt/1000+'k':amt}`);
+      b.addEventListener('click',()=>onPay(amt));
+      return b;
+    }),
+  );
+}
+
+function renderDebts() {
+  const wrap = el('div', {class:'content fade-in'});
+
+  const debts = S.data.debts || [];
+  const totalRemaining = debts.reduce((s,x)=>s+(x.balance||0),0);
+  const totalOriginal = debts.reduce((s,x)=>s+(x.original||x.balance||0),0);
+  const totalEmiActive = debts.filter(x=>(x.balance||0)>0).reduce((s,x)=>s+(x.emi||0),0);
+  const overallPct = totalOriginal ? Math.max(0,100-(totalRemaining/totalOriginal)*100) : 0;
+
+  wrap.appendChild(sectionLabel('Debt-Free Progress'));
+  wrap.appendChild(card([
+    el('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:'6px'}},
+      el('span',{style:{fontSize:'13px'}},'💪 Total remaining (excl. Plot & Gold)'),
+      el('span',{style:{fontSize:'15px',fontWeight:'700',color:totalRemaining===0?'var(--green)':'var(--accent3)'}},totalRemaining===0?'✓ DEBT FREE!':fmt(totalRemaining)),
+    ),
+    el('div',{style:{background:'var(--card2)',borderRadius:'6px',height:'8px',marginBottom:'4px'}},
+      el('div',{style:{width:`${overallPct}%`,height:'100%',borderRadius:'6px',background:overallPct>=100?'var(--green)':'var(--accent)',transition:'width 0.4s'}}),
+    ),
+    el('div',{style:{fontSize:'10px',color:'var(--muted)'}},`${Math.round(overallPct)}% paid off · started at ${fmt(totalOriginal)} · ${fmt(totalEmiActive)}/mo in active EMIs`),
+  ],'purple'));
+
+  wrap.appendChild(sectionLabel('Your Debts'));
+  debts.forEach(dbt=>{
+    const bal = dbt.balance||0, orig = dbt.original||bal||1, pct = Math.max(0,100-(bal/orig)*100);
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:'6px'}},
+        el('span',{style:{fontSize:'13px'}},`${dbt.icon||'💸'} ${dbt.label}`),
+        el('span',{style:{fontSize:'14px',fontWeight:'600',color:bal===0?'var(--green)':dbt.color}},bal===0?'✓ CLEARED!':fmt(bal)+' left'),
+      ),
+      el('div',{style:{background:'var(--card2)',borderRadius:'6px',height:'8px',marginBottom:'4px'}},
+        el('div',{style:{width:`${pct}%`,height:'100%',borderRadius:'6px',background:pct>=100?'var(--green)':dbt.color,transition:'width 0.4s'}}),
+      ),
+      el('div',{style:{fontSize:'10px',color:'var(--muted)',marginBottom:'10px'}},`${Math.round(pct)}% paid off · started at ${fmt(orig)} · EMI ${fmt(dbt.emi||0)}/mo`),
+      bal>0?quickPayRow(dbt, amt=>payDebt(dbt.key, amt)):null,
+    ]));
+  });
+
+  // Plot loan — separate from the active payoff race, but trackable via EMI logging
+  const pl = S.data.plotLoan||{};
+  const plOrig = pl.original||pl.balance||1;
+  const plPct = Math.max(0,100-(pl.balance/plOrig)*100);
+  const plRate = pl.monthlyRate||0.0072096;
+  const plInterestNow = Math.round(pl.balance * plRate);
+  const plPrincipalNow = Math.max(0, Math.round((pl.emi||0) - plInterestNow));
+  const monthsLeft = plPrincipalNow>0 && pl.balance>0
+    ? Math.ceil(-Math.log(1 - (pl.balance*plRate)/(pl.emi||1)) / Math.log(1+plRate))
+    : null;
+  const yrsLeftTxt = monthsLeft ? `${Math.floor(monthsLeft/12)}y ${monthsLeft%12}m left (approx)` : '—';
+
+  wrap.appendChild(sectionLabel('Tracked Separately'));
+  const plCardChildren = [
+    el('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:'6px'}},
+      el('span',{style:{fontSize:'13px'}},'🏗️ Plot Loan'),
+      el('span',{style:{fontSize:'14px',fontWeight:'600',color:pl.balance<=0?'var(--green)':'var(--gold)'}},pl.balance<=0?'✓ CLEARED!':fmt(pl.balance)+' left'),
+    ),
+    el('div',{style:{background:'var(--card2)',borderRadius:'6px',height:'8px',marginBottom:'4px'}},
+      el('div',{style:{width:`${plPct}%`,height:'100%',borderRadius:'6px',background:plPct>=100?'var(--green)':'var(--gold)',transition:'width 0.4s'}}),
+    ),
+    el('div',{style:{fontSize:'10px',color:'var(--muted)',marginBottom:'8px'}},`${Math.round(plPct)}% paid off · started at ${fmt(plOrig)} · EMI ${fmt(pl.emi||0)}/mo · ~${yrsLeftTxt}`),
+    el('div',{style:{fontSize:'10px',color:'var(--muted)',marginBottom:'10px',lineHeight:'1.5'}},
+      `Approx. amortization at ~${(plRate*1200).toFixed(1)}% p.a. (implied from your 15-year EMI). This month's EMI: `,
+      el('span',{style:{color:'var(--red)'}},`${fmt(plInterestNow)} interest`),' + ',
+      el('span',{style:{color:'var(--green)'}},`${fmt(plPrincipalNow)} principal`),
+      pl.paymentsLogged?el('span',{},` · ${pl.paymentsLogged} EMIs logged`):null,
+    ),
+  ];
+  if (pl.balance>0) {
+    const logBtn = el('button',{class:'btn-primary',style:{marginBottom:'8px',padding:'11px'}},`✓ Log this month's EMI (${fmt(pl.emi||0)})`);
+    logBtn.addEventListener('click', logPlotEmi);
+    plCardChildren.push(logBtn);
+  }
+  wrap.appendChild(card(plCardChildren,'gold'));
+  if (pl.balance>0) {
+    wrap.appendChild(el('div',{style:{marginTop:'-4px',marginBottom:'2px'}},
+      quickPayRow({emi:pl.emi*0.5, color:'var(--gold)'}, amt=>{
+        updateData(d2=>({...d2,plotLoan:{...d2.plotLoan,balance:Math.max(0,(d2.plotLoan.balance||0)-amt)}}));
+        showToast(`${fmt(amt)} extra principal payment ✓`);
+      }),
+    ));
+    wrap.appendChild(el('div',{style:{fontSize:'9px',color:'var(--muted)',marginTop:'4px',marginBottom:'10px'}},'Quick buttons above = extra principal-only payments (on top of the EMI)'));
+  }
+
+  // Gold loan — separate 4-year goal
+  const gl = S.data.goldLoan||{};
+  const glBal = gl.balance||0, glOrig = gl.original||glBal||1, glPct = Math.max(0,100-(glBal/glOrig)*100);
+  const anyDebtLeft = totalRemaining > 0;
+  wrap.appendChild(card([
+    el('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:'6px'}},
+      el('span',{style:{fontSize:'13px'}},'🪙 Gold Loan (interest-free)'),
+      el('span',{style:{fontSize:'14px',fontWeight:'600',color:glBal===0?'var(--green)':'var(--gold)'}},glBal===0?'✓ CLEARED!':fmt(glBal)+' left'),
+    ),
+    el('div',{style:{background:'var(--card2)',borderRadius:'6px',height:'8px',marginBottom:'4px'}},
+      el('div',{style:{width:`${glPct}%`,height:'100%',borderRadius:'6px',background:glPct>=100?'var(--green)':'var(--gold)',transition:'width 0.4s'}}),
+    ),
+    el('div',{style:{fontSize:'10px',color:'var(--muted)',marginBottom:'8px'}},`${Math.round(glPct)}% paid off · started at ${fmt(glOrig)} · 4-year target`),
+    el('div',{style:{fontSize:'11px',color:'var(--muted)',marginBottom:'10px'}},anyDebtLeft?'💡 Focus is on the debts above first — once those close, redirect that freed EMI here.':'💡 All other debts are clear — full EMI capacity can now go toward this.'),
+    glBal>0?quickPayRow({emi:15000,color:'var(--gold)'}, amt=>{
+      updateData(d2=>({...d2,goldLoan:{...d2.goldLoan,balance:Math.max(0,(d2.goldLoan.balance||0)-amt)}}));
+      showToast(`Paid ${fmt(amt)} ✓`);
+    }):null,
+  ],'gold'));
+
+  // Recurring
+  wrap.appendChild(sectionLabel('Recurring Reminders'));
+  const addRecBtn = el('button',{class:'btn-primary',style:{marginBottom:'10px'}},'+ Add Recurring');
+  addRecBtn.addEventListener('click',()=>update({modal:'recurring'}));
+  wrap.appendChild(addRecBtn);
+  (S.data.recurring||[]).forEach(r=>{
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},
+        el('div',{},
+          el('div',{style:{fontSize:'13px',fontWeight:'500'}},r.name),
+          el('div',{style:{fontSize:'10px',color:'var(--muted)'}},`Every month · ${r.day}th`),
+        ),
+        el('div',{style:{display:'flex',alignItems:'center',gap:'10px'}},
+          el('span',{style:{fontWeight:'600',color:'var(--accent3)'}},fmt(r.amount)),
+          el('button',{style:{background:'none',border:'none',color:'var(--red)',cursor:'pointer',fontSize:'16px'},onClick:()=>{updateData(d2=>({...d2,recurring:d2.recurring.filter(x=>x.id!==r.id)})); showToast('Removed','err');}},'×'),
+        ),
+      ),
+    ]));
+  });
+
+  return wrap;
+}
+
+// ── INSIGHTS TAB ──────────────────────────────────────────────────────────
+function renderInsights() {
+  const wrap = el('div', {class:'content fade-in'});
+
+  // Yearly summary — find best/worst months
+  const monthSummaries = {};
+  S.data.expenses.forEach(e=>{
+    const mk=mKey(e.date);
+    if(!monthSummaries[mk]) monthSummaries[mk]={total:0,count:0};
+    monthSummaries[mk].total+=e.amount; monthSummaries[mk].count++;
+  });
+  const summEntries = Object.entries(monthSummaries).sort((a,b)=>a[0].localeCompare(b[0]));
+  if (summEntries.length) {
+    const sorted = [...summEntries].sort((a,b)=>b[1].total-a[1].total);
+    const worst=sorted[0], best=sorted[sorted.length-1];
+
+    wrap.appendChild(sectionLabel('Yearly Highlights'));
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',gap:'8px'}},
+        el('div',{style:{flex:'1',background:'rgba(255,107,107,0.08)',border:'1px solid rgba(255,107,107,0.3)',borderRadius:'12px',padding:'10px',textAlign:'center'}},
+          el('div',{style:{fontSize:'20px'}},'😬'),
+          el('div',{style:{fontSize:'10px',color:'var(--muted)',marginTop:'2px'}},'Highest spend'),
+          el('div',{style:{fontSize:'12px',fontWeight:'600',color:'var(--red)',marginTop:'2px'}},mLabel(worst[0])),
+          el('div',{style:{fontSize:'13px',fontWeight:'600',color:'var(--red)'}},fmt(worst[1].total)),
+        ),
+        el('div',{style:{flex:'1',background:'rgba(86,227,159,0.06)',border:'1px solid rgba(86,227,159,0.3)',borderRadius:'12px',padding:'10px',textAlign:'center'}},
+          el('div',{style:{fontSize:'20px'}},'✨'),
+          el('div',{style:{fontSize:'10px',color:'var(--muted)',marginTop:'2px'}},'Lowest spend'),
+          el('div',{style:{fontSize:'12px',fontWeight:'600',color:'var(--green)',marginTop:'2px'}},mLabel(best[0])),
+          el('div',{style:{fontSize:'13px',fontWeight:'600',color:'var(--green)'}},fmt(best[1].total)),
+        ),
+      ),
+    ]));
+
+    // Month comparison chart (last 6 months)
+    wrap.appendChild(sectionLabel('Last 6 Months'));
+    const last6 = summEntries.slice(-6);
+    const maxVal = Math.max(...last6.map(([,v])=>v.total), 1);
+    wrap.appendChild(card([
+      el('div',{class:'chart-bar-wrap'},
+        ...last6.map(([mk,v])=>el('div',{class:'chart-bar',style:{height:`${Math.round((v.total/maxVal)*76)+4}px`,background:`linear-gradient(to top,#7b2fff,#c084fc)`,opacity:mk===S.selMonth?'1':'0.5'}})),
+      ),
+      el('div',{class:'chart-labels'},
+        ...last6.map(([mk])=>el('div',{class:'chart-label'},mk.slice(5))),
+      ),
+    ]));
+  } else {
+    wrap.appendChild(card([el('div',{style:{textAlign:'center',color:'var(--muted)',padding:'20px',fontSize:'13px'}},'No data yet — start adding expenses to see insights 📊')]));
+  }
+
+  // Net worth
+  wrap.appendChild(sectionLabel('Net Worth'));
+  const {netWorthTotal, nwAssets, nwLiab} = derived();
+  wrap.appendChild(card([
+    el('div',{style:{display:'flex',gap:'8px',marginBottom:'10px'}},
+      el('div',{style:{flex:'1',textAlign:'center'}},
+        el('div',{style:{fontSize:'10px',color:'var(--muted)'}},'Assets'),
+        el('div',{style:{fontSize:'16px',fontWeight:'600',color:'var(--green)'}},fmt(nwAssets)),
+      ),
+      el('div',{style:{flex:'1',textAlign:'center'}},
+        el('div',{style:{fontSize:'10px',color:'var(--muted)'}},'Liabilities'),
+        el('div',{style:{fontSize:'16px',fontWeight:'600',color:'var(--red)'}},fmt(nwLiab)),
+      ),
+      el('div',{style:{flex:'1',textAlign:'center'}},
+        el('div',{style:{fontSize:'10px',color:'var(--muted)'}},'Net Worth'),
+        el('div',{style:{fontSize:'16px',fontWeight:'600',color:netWorthTotal>=0?'var(--green)':'var(--red)'}},fmt(netWorthTotal)),
+      ),
+    ),
+    ...(S.data.netWorth?.assets||[]).map(a=>el('div',{class:'nw-row'},el('span',{style:{fontSize:'13px'}},`💚 ${a.name}`),el('span',{style:{color:'var(--green)',fontWeight:'500'}},fmt(a.amount)))),
+    ...(S.data.netWorth?.liabilities||[]).map(a=>el('div',{class:'nw-row'},el('span',{style:{fontSize:'13px'}},`🔴 ${a.name}`),el('span',{style:{color:'var(--red)',fontWeight:'500'}},fmt(a.amount)))),
+    el('button',{class:'btn-ghost',style:{width:'100%',marginTop:'8px'},onClick:()=>update({modal:'networth'})},'+ Add Asset / Liability'),
+  ],'purple'));
+
+  return wrap;
+}
+
+// ── DREAMS TAB ────────────────────────────────────────────────────────────
+function renderDreams() {
+  const wrap = el('div', {class:'content fade-in'});
+
+  wrap.appendChild(card([
+    el('div',{style:{textAlign:'center',padding:'8px 0'}},
+      el('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'22px',fontWeight:'600',color:'var(--accent3)',marginBottom:'4px'}},'Your Wishlist ✨'),
+      el('div',{style:{fontSize:'12px',color:'var(--muted)'}},'Track dreams — from a vacation to a gadget'),
+    ),
+  ],'purple'));
+
+  const addWishBtn = el('button',{class:'btn-primary',style:{marginBottom:'12px'}},'+ Add a Dream');
+  addWishBtn.addEventListener('click',()=>update({modal:'wishlist'}));
+  wrap.appendChild(addWishBtn);
+
+  if(!(S.data.wishlist||[]).length){
+    wrap.appendChild(el('div',{style:{textAlign:'center',color:'var(--muted)',padding:'30px',fontSize:'13px'}},'No dreams added yet 🌙\nTap + to add your first!'));
+    return wrap;
+  }
+
+  (S.data.wishlist||[]).forEach(w=>{
+    const pct=w.amount>0?Math.min(100,Math.round((w.saved/w.amount)*100)):0;
+    wrap.appendChild(card([
+      el('div',{style:{display:'flex',alignItems:'flex-start',gap:'10px'}},
+        el('div',{style:{fontSize:'28px',lineHeight:'1'}},w.icon||'🌟'),
+        el('div',{style:{flex:'1'}},
+          el('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},
+            el('div',{style:{fontSize:'14px',fontWeight:'500',color:w.done?'var(--green)':undefined}},w.done?'✓ '+w.name:w.name),
+            el('button',{style:{background:'none',border:'none',color:'var(--red)',cursor:'pointer',fontSize:'16px'},onClick:()=>{updateData(d2=>({...d2,wishlist:d2.wishlist.filter(x=>x.id!==w.id)})); showToast('Removed','err');}},'×'),
+          ),
+          el('div',{style:{fontSize:'12px',color:'var(--muted)',marginTop:'2px'}},`${fmt(w.saved)} saved of ${fmt(w.amount)}`),
+          el('div',{style:{background:'var(--card2)',borderRadius:'6px',height:'6px',margin:'6px 0'}},
+            el('div',{style:{width:`${pct}%`,height:'100%',borderRadius:'6px',background:pct>=100?'var(--green)':'var(--accent)',transition:'width 0.4s'}}),
+          ),
+          el('div',{style:{display:'flex',gap:'5px'}},
+            ...[500,1000,5000].map(amt=>{
+              const b=el('button',{style:{padding:'4px 8px',borderRadius:'8px',border:'1px solid var(--accent)',background:'transparent',color:'var(--accent3)',fontSize:'11px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}},`+${amt>=1000?amt/1000+'k':amt}`);
+              b.addEventListener('click',()=>{
+                updateData(d2=>({...d2,wishlist:d2.wishlist.map(x=>x.id===w.id?{...x,saved:Math.min(x.amount,x.saved+amt),done:x.saved+amt>=x.amount}:x)}));
+                showToast(`+${fmt(amt)} towards ${w.name}`);
+              });
+              return b;
+            }),
+          ),
+        ),
+      ),
+    ],w.done?'success':''));
+  });
+
+  return wrap;
+}
+
+// ── AI ANALYSIS TAB ───────────────────────────────────────────────────────
+function renderAnalysis() {
+  const wrap = el('div', {class:'content fade-in'});
+
+  // API key setup
+  const apiSection = el('div',{class:'api-setup'});
+  apiSection.appendChild(el('div',{style:{fontSize:'12px',color:'var(--accent3)',marginBottom:'8px'}},'🔑 Your Anthropic API Key (stored locally on device)'));
+  const apiInp = el('input',{type:'password',placeholder:'sk-ant-...',value:S.data.apiKey||'',style:{width:'100%',padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',fontSize:'13px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",marginBottom:'8px'}});
+  const apiSave = el('button',{class:'btn-ghost',style:{width:'100%'}},'Save API Key');
+  apiSave.addEventListener('click',()=>{updateData(d=>({...d,apiKey:apiInp.value.trim()})); showToast('API key saved ✓');});
+  apiSection.appendChild(apiInp); apiSection.appendChild(apiSave);
+  wrap.appendChild(apiSection);
+
+  wrap.appendChild(card([
+    el('div',{style:{textAlign:'center',padding:'4px 0'}},
+      el('div',{style:{fontSize:'24px',marginBottom:'6px'}},'🧠'),
+      el('div',{style:{fontFamily:"'Cormorant Garamond',serif",fontSize:'18px',fontWeight:'600',color:'var(--accent3)',marginBottom:'4px'}},'AI Bank Statement Analysis'),
+      el('div',{style:{fontSize:'11px',color:'var(--muted)'}},'Upload your bank statement PDFs. Claude will identify patterns and what to cut.'),
+    ),
+  ],'purple'));
+
+  [0,1].forEach(i=>{
+    const fileInp=el('input',{type:'file',accept:'application/pdf',style:{display:'none'}});
+    fileInp.addEventListener('change',async e=>{
+      const f=e.target.files[0]; if(!f) return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        const b64=reader.result.split(',')[1];
+        const newFiles=[...S.pdfFiles]; newFiles[i]=f;
+        const newData=[...S.pdfData]; newData[i]=b64;
+        update({pdfFiles:newFiles, pdfData:newData});
+        showToast(`${f.name} loaded ✓`);
+      };
+      reader.readAsDataURL(f);
+    });
+    const btn=el('button',{style:{width:'100%',padding:'12px',borderRadius:'12px',border:`1px solid ${S.pdfFiles[i]?'rgba(86,227,159,0.4)':'var(--border)'}`,background:S.pdfFiles[i]?'rgba(86,227,159,0.07)':'transparent',color:S.pdfFiles[i]?'var(--green)':'var(--sub)',fontSize:'13px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif",marginBottom:'8px',display:'block'}},
+      S.pdfFiles[i]?`✓ ${S.pdfFiles[i].name}`:(i===0?'📄 Upload Your Statement':'📄 Upload 2nd Statement (optional)')
+    );
+    btn.addEventListener('click',()=>fileInp.click());
+    if(S.pdfFiles[i]){
+      const rem=el('button',{style:{background:'none',border:'none',color:'var(--muted)',fontSize:'11px',cursor:'pointer',display:'block',marginBottom:'8px',fontFamily:"'DM Sans',sans-serif"}},'Remove');
+      rem.addEventListener('click',()=>{const nf=[...S.pdfFiles];nf[i]=null;const nd=[...S.pdfData];nd[i]=null;update({pdfFiles:nf,pdfData:nd});});
+      wrap.appendChild(btn); wrap.appendChild(rem);
+    } else {
+      wrap.appendChild(btn);
+    }
+    wrap.appendChild(fileInp);
+  });
+
+  const analyseBtn=el('button',{class:'btn-primary',style:{marginBottom:'14px',...(S.analyzing||!S.pdfData.some(Boolean)?{opacity:'0.5',cursor:'not-allowed'}:{})}},'🧠 Analyse My Spending');
+  analyseBtn.addEventListener('click',()=>{ if(!S.analyzing&&S.pdfData.some(Boolean)) runAnalysis(); });
+  wrap.appendChild(analyseBtn);
+
+  if(S.analyzing){
+    wrap.appendChild(card([
+      el('div',{style:{textAlign:'center',padding:'20px'}},
+        el('div',{style:{fontSize:'24px',marginBottom:'8px'}},'⏳'),
+        el('div',{style:{fontSize:'13px',color:'var(--sub)'}},'Reading your statements…\nThis may take 20–30 seconds'),
+      ),
+    ]));
+  }
+
+  if(S.analysisResult){
+    wrap.appendChild(card([
+      el('div',{style:{fontSize:'9px',color:'var(--accent3)',letterSpacing:'3px',textTransform:'uppercase',marginBottom:'10px'}},'Analysis Report'),
+      el('div',{style:{fontSize:'13px',lineHeight:'1.8',color:'var(--text)',whiteSpace:'pre-wrap'}},S.analysisResult),
+    ],'purple'));
+  }
+
+  return wrap;
+}
+
+// ── MODALS ────────────────────────────────────────────────────────────────
+function renderModal() {
+  if (!S.modal) return null;
+
+  const overlay = el('div', {class:'modal-overlay', onClick:()=>update({modal:null})});
+  const box = el('div', {class:'modal', onClick:e=>e.stopPropagation()});
+  box.appendChild(el('div',{class:'modal-handle'}));
+
+  if (S.modal === 'expense') {
+    box.appendChild(el('div',{class:'modal-title'},'Add Expense'));
+    const amtInp = el('input',{type:'number',placeholder:'Amount ₹',style:{...inp_style(),fontSize:'22px',fontWeight:'600',marginBottom:'10px'}});
+    amtInp.value = S.expForm.amount;
+    amtInp.addEventListener('input',e=>{ S.expForm.amount = e.target.value; });
+
+    const chips = el('div',{class:'cat-chips',style:{marginBottom:'10px'}});
+    [...CATS,...(S.data.customCats||[])].forEach(cat=>{
+      const chip=el('div',{class:`cat-chip ${S.expForm.category===cat.id?'active':''}`},`${cat.icon} ${cat.label}`);
+      chip.addEventListener('click',()=>update({expForm:{...S.expForm,category:cat.id}}));
+      chips.appendChild(chip);
+    });
+
+    const noteInp=el('input',{type:'text',placeholder:'Note (e.g. Saravana Bhavan)',style:{...inp_style(),marginBottom:'8px'}});
+    noteInp.value=S.expForm.note; noteInp.addEventListener('input',e=>{ S.expForm.note = e.target.value; });
+
+    const tagInp=el('input',{type:'text',placeholder:'Tags (e.g. date night, monthly)',style:{...inp_style(),marginBottom:'8px'}});
+    tagInp.value=S.expForm.tags; tagInp.addEventListener('input',e=>{ S.expForm.tags = e.target.value; });
+
+    const dateInp=el('input',{type:'date',style:{...inp_style(),marginBottom:'8px'}});
+    dateInp.value=S.expForm.date; dateInp.addEventListener('input',e=>{ S.expForm.date = e.target.value; });
+
+    // Photo attach
+    const photoInp=el('input',{type:'file',accept:'image/*',capture:'environment',style:{display:'none'}});
+    photoInp.addEventListener('change',e=>{
+      const f=e.target.files[0]; if(!f) return;
+      const r=new FileReader(); r.onload=()=>update({expForm:{...S.expForm,imgData:r.result}}); r.readAsDataURL(f);
+    });
+    const photoBtn=el('button',{style:{...btn_ghost_style(),width:'100%',marginBottom:'10px',textAlign:'left'}},S.expForm.imgData?'✓ Photo attached 📸':'📸 Attach bill photo (optional)');
+    photoBtn.addEventListener('click',()=>photoInp.click());
+
+    const saveBtn=el('button',{class:'btn-primary'},'Save Expense');
+    saveBtn.addEventListener('click',addExpense);
+
+    box.appendChild(amtInp); box.appendChild(chips); box.appendChild(noteInp); box.appendChild(tagInp); box.appendChild(dateInp); box.appendChild(photoInp); box.appendChild(photoBtn); box.appendChild(saveBtn);
+  }
+
+  if (S.modal === 'setup') {
+    box.appendChild(el('div',{class:'modal-title'},`⚙️ Setup — ${mLabel(S.selMonth)}`));
+
+    [
+      {key:'salary',ph:'💰 Monthly salary'},
+      {key:'food',ph:'🍜 Food budget'},
+      {key:'grocery',ph:'🛒 Grocery budget'},
+      {key:'temple',ph:'🪔 Temple budget'},
+      {key:'rent',ph:'🏠 Rent'},
+      {key:'emi',ph:'💳 CC EMI'},
+      {key:'slice',ph:'🧾 Other Loan EMIs (combined)'},
+      {key:'eb',ph:'⚡ EB Bill'},
+      {key:'plot',ph:'🏗️ Plot EMI'},
+    ].forEach(({key,ph})=>{
+      const i=el('input',{type:'number',placeholder:ph,style:{...inp_style(),marginBottom:'8px'}});
+      i.value=S.setupForm[key]||'';
+      i.addEventListener('input',e=>{ S.setupForm[key]=e.target.value; });
+      box.appendChild(i);
+    });
+
+    const saveBtn=el('button',{class:'btn-primary',style:{marginTop:'4px'}},'Save Setup');
+    saveBtn.addEventListener('click',saveSetup);
+    box.appendChild(saveBtn);
+  }
+
+  if (S.modal === 'mood') {
+    box.appendChild(el('div',{class:'modal-title'},'Tag This Month'));
+    const moodWrap=el('div',{style:{display:'flex',flexDirection:'column',gap:'8px'}});
+    MOODS.forEach(m=>{
+      const cur=S.data.monthMoods?.[S.selMonth]===m.id;
+      const mb=el('button',{style:{padding:'13px',borderRadius:'12px',border:`1px solid ${cur?m.color:'var(--border)'}`,background:cur?`${m.color}18`:'transparent',color:cur?m.color:'var(--text)',fontSize:'14px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif",textAlign:'left'}},m.label);
+      mb.addEventListener('click',()=>{updateData(d=>({...d,monthMoods:{...d.monthMoods,[S.selMonth]:m.id}})); update({modal:null}); showToast('Month tagged ✓');});
+      moodWrap.appendChild(mb);
+    });
+    if(S.data.monthMoods?.[S.selMonth]){
+      const clrBtn=el('button',{style:{padding:'10px',borderRadius:'12px',border:'1px solid var(--border)',background:'transparent',color:'var(--muted)',fontSize:'13px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif",width:'100%',marginTop:'4px'}},'Remove tag');
+      clrBtn.addEventListener('click',()=>{updateData(d=>{const nm={...d.monthMoods};delete nm[S.selMonth];return{...d,monthMoods:nm};}); update({modal:null});});
+      moodWrap.appendChild(clrBtn);
+    }
+    box.appendChild(moodWrap);
+  }
+
+  if (S.modal === 'recurring') {
+    box.appendChild(el('div',{class:'modal-title'},'🔁 Add Recurring'));
+    const nameInp=el('input',{type:'text',placeholder:'Name (e.g. Netflix, Gym)',style:{...inp_style(),marginBottom:'8px'}});
+    const amtInp=el('input',{type:'number',placeholder:'Amount ₹',style:{...inp_style(),marginBottom:'8px'}});
+    const dayInp=el('input',{type:'number',placeholder:'Day of month (e.g. 5)',style:{...inp_style(),marginBottom:'8px'}});
+    const saveBtn=el('button',{class:'btn-primary'},'Add Reminder');
+    saveBtn.addEventListener('click',()=>{
+      if(!nameInp.value||!amtInp.value){showToast('Fill name & amount','err');return;}
+      updateData(d=>({...d,recurring:[...d.recurring,{id:uid(),name:nameInp.value,amount:+amtInp.value,day:+dayInp.value||1}]}));
+      update({modal:null}); showToast('Recurring added ✓');
+    });
+    box.appendChild(nameInp); box.appendChild(amtInp); box.appendChild(dayInp); box.appendChild(saveBtn);
+  }
+
+  if (S.modal === 'wishlist') {
+    box.appendChild(el('div',{class:'modal-title'},'✨ Add a Dream'));
+    const icons=['🌴','✈️','📱','💍','🏠','🚗','👗','🎓','🎮','🌟'];
+    const iconWrap=el('div',{style:{display:'flex',gap:'8px',flexWrap:'wrap',marginBottom:'10px'}});
+    icons.forEach(ic=>{
+      const ib=el('button',{style:{fontSize:'22px',background:S.wishForm.icon===ic?'rgba(155,93,229,0.3)':'transparent',border:`1px solid ${S.wishForm.icon===ic?'var(--accent)':'var(--border)'}`,borderRadius:'10px',padding:'6px',cursor:'pointer'}},ic);
+      ib.addEventListener('click',()=>update({wishForm:{...S.wishForm,icon:ic}}));
+      iconWrap.appendChild(ib);
+    });
+    const nameInp=el('input',{type:'text',placeholder:'Dream name (e.g. Goa trip)',style:{...inp_style(),marginBottom:'8px'}});
+    nameInp.value=S.wishForm.name; nameInp.addEventListener('input',e=>{ S.wishForm.name = e.target.value; });
+    const amtInp=el('input',{type:'number',placeholder:'Target amount ₹',style:{...inp_style(),marginBottom:'8px'}});
+    amtInp.value=S.wishForm.amount; amtInp.addEventListener('input',e=>{ S.wishForm.amount = e.target.value; });
+    const saveBtn=el('button',{class:'btn-primary'},'Add Dream');
+    saveBtn.addEventListener('click',()=>{
+      if(!nameInp.value||!amtInp.value){showToast('Fill name & amount','err');return;}
+      updateData(d=>({...d,wishlist:[...d.wishlist,{id:uid(),name:nameInp.value,amount:+amtInp.value,saved:0,icon:S.wishForm.icon||'🌟',done:false}]}));
+      update({modal:null,wishForm:{name:'',amount:'',saved:'0',icon:'🌟'}}); showToast('Dream added ✓ 🌟');
+    });
+    box.appendChild(iconWrap); box.appendChild(nameInp); box.appendChild(amtInp); box.appendChild(saveBtn);
+  }
+
+  if (S.modal === 'networth') {
+    box.appendChild(el('div',{class:'modal-title'},'Net Worth Entry'));
+    const typeSelect=el('select',{style:{...inp_style(),marginBottom:'8px'}});
+    [['asset','Asset (e.g. gold, FD, property)'],['liability','Liability (e.g. loan)']].forEach(([v,l])=>{
+      const o=el('option',{value:v},l); typeSelect.appendChild(o);
+    });
+    const nameInp=el('input',{type:'text',placeholder:'Name (e.g. Gold 22g, Home)',style:{...inp_style(),marginBottom:'8px'}});
+    const amtInp=el('input',{type:'number',placeholder:'Amount ₹',style:{...inp_style(),marginBottom:'8px'}});
+    const saveBtn=el('button',{class:'btn-primary'},'Add');
+    saveBtn.addEventListener('click',()=>{
+      if(!nameInp.value||!amtInp.value){showToast('Fill all fields','err');return;}
+      const type=typeSelect.value, key=type==='asset'?'assets':'liabilities';
+      updateData(d=>({...d,netWorth:{...d.netWorth,[key]:[...(d.netWorth?.[key]||[]),{id:uid(),name:nameInp.value,amount:+amtInp.value}]}}));
+      update({modal:null}); showToast(`${type==='asset'?'Asset':'Liability'} added ✓`);
+    });
+    box.appendChild(typeSelect); box.appendChild(nameInp); box.appendChild(amtInp); box.appendChild(saveBtn);
+  }
+
+  overlay.appendChild(box);
+  return overlay;
+}
+
+// ── STYLE HELPERS ─────────────────────────────────────────────────────────
+function inp_style() { return {width:'100%',padding:'11px 14px',borderRadius:'12px',border:'1px solid var(--border)',fontSize:'14px',background:'var(--card2)',color:'var(--text)',outline:'none',fontFamily:"'DM Sans',sans-serif",boxSizing:'border-box',display:'block'}; }
+function btn_ghost_style() { return {padding:'10px 14px',borderRadius:'10px',border:'1px solid var(--border)',background:'transparent',color:'var(--sub)',fontSize:'12px',cursor:'pointer',fontFamily:"'DM Sans',sans-serif"}; }
+
+// ── FAB ───────────────────────────────────────────────────────────────────
+function renderFAB() {
+  if (!['home','expenses'].includes(S.tab)) return null;
+  const fab = el('button', {class:'fab', onClick:()=>update({modal:'expense'})},
+    el('span',{style:{fontSize:'20px',lineHeight:'1'}},'+'), 'Add Expense'
+  );
+  return fab;
+}
+
+// ── MAIN RENDER ───────────────────────────────────────────────────────────
+function render() {
+  const d = derived();
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  app.appendChild(renderHeader(d));
+  app.appendChild(renderMonthScroller());
+  app.appendChild(renderBudgetBars(d));
+  app.appendChild(renderTabs());
+
+  const content = {
+    home: ()=>renderHome(d),
+    expenses: ()=>renderExpenses(d),
+    savings: ()=>renderSavings(d),
+    debts: ()=>renderDebts(),
+    insights: ()=>renderInsights(),
+    dreams: ()=>renderDreams(),
+    analysis: ()=>renderAnalysis(),
+  }[S.tab]?.();
+  if (content) app.appendChild(content);
+
+  if (S.toast) {
+    app.appendChild(el('div',{class:`toast ${S.toast.type}`},S.toast.msg));
+  }
+
+  const modal = renderModal();
+  if (modal) app.appendChild(modal);
+
+  const fab = renderFAB();
+  if (fab) app.appendChild(fab);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+render();
+
+// Scroll active month into view after first render
+setTimeout(()=>{
+  const a=document.querySelector('.month-pill.active');
+  if(a) a.scrollIntoView({inline:'center',behavior:'auto'});
+},100);
+</script>
+</body>
+</html>
